@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Serviços de PC</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(45deg, #000, #1a1a1a);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        input {
+            display: block;
+            margin: 10px auto;
+            padding: 12px;
+            width: 220px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: darkred;
+        }
+
+        .card {
+            background: #222;
+            padding: 15px;
+            margin: 10px auto;
+            width: 260px;
+            border-radius: 10px;
+        }
+
+        #servicos, #detalhe {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- CADASTRO -->
+<div class="container" id="cadastro">
+    <h1>Cadastro</h1>
+
+    <input id="nome" placeholder="Nome">
+    <input id="telefone" placeholder="Telefone">
+    <input id="cpf" placeholder="CPF">
+    <input id="senha" type="password" placeholder="Senha">
+
+    <button onclick="cadastrar()">Cadastrar</button>
+    <p id="msg"></p>
+</div>
+
+<!-- SERVIÇOS -->
+<div class="container" id="servicos">
+    <h1>Escolha um serviço</h1>
+
+    <div class="card">
+        <h3>🧼 Limpeza Nível 1</h3>
+        <p>Limpeza simples externa</p>
+        <p>R$ 50</p>
+        <button onclick="abrirServico('Limpeza Nível 1', 'Limpeza básica do PC, removendo poeira externa.', '50')">Selecionar</button>
+    </div>
+
+    <div class="card">
+        <h3>🧼 Limpeza Nível 2</h3>
+        <p>Limpeza mais pesada</p>
+        <p>R$ 100</p>
+        <button onclick="abrirServico('Limpeza Nível 2', 'Limpeza interna com remoção de poeira acumulada.', '100')">Selecionar</button>
+    </div>
+
+    <div class="card">
+        <h3>🧼 Limpeza Nível 3</h3>
+        <p>Limpeza completa</p>
+        <p>R$ 180</p>
+        <button onclick="abrirServico('Limpeza Nível 3', 'Limpeza completa incluindo desmontagem e limpeza das peças.', '180')">Selecionar</button>
+    </div>
+
+    <div class="card">
+        <h3>🔧 Troca de peça</h3>
+        <p>Substituição de hardware</p>
+        <p>A partir de R$ 70</p>
+        <button onclick="abrirServico('Troca de peça', 'Troca de componentes como RAM, SSD, etc.', '70+')">Selecionar</button>
+    </div>
+
+    <div class="card">
+        <h3>🖥️ Montagem de PC</h3>
+        <p>Montagem completa</p>
+        <p>R$ 200</p>
+        <button onclick="abrirServico('Montagem de PC', 'Montagem completa do zero com organização e testes.', '200')">Selecionar</button>
+    </div>
+</div>
+
+<!-- DETALHE -->
+<div class="container" id="detalhe">
+    <h1 id="tituloServico"></h1>
+    <p id="descServico"></p>
+    <h2 id="precoServico"></h2>
+
+    <button onclick="confirmar()">Solicitar via WhatsApp</button>
+    <br><br>
+    <button onclick="voltar()">Voltar</button>
+</div>
+
+<script>
+
+let servicoSelecionado = "";
+let precoSelecionado = "";
+
+function cadastrar() {
+    let nome = document.getElementById("nome").value;
+
+    if(nome == "") {
+        document.getElementById("msg").innerText = "Preencha os dados!";
+        return;
+    }
+
+    document.getElementById("cadastro").style.display = "none";
+    document.getElementById("servicos").style.display = "block";
+}
+
+function abrirServico(nome, desc, preco) {
+    servicoSelecionado = nome;
+    precoSelecionado = preco;
+
+    document.getElementById("servicos").style.display = "none";
+    document.getElementById("detalhe").style.display = "block";
+
+    document.getElementById("tituloServico").innerText = nome;
+    document.getElementById("descServico").innerText = desc;
+    document.getElementById("precoServico").innerText = "R$ " + preco;
+}
+
+function voltar() {
+    document.getElementById("detalhe").style.display = "none";
+    document.getElementById("servicos").style.display = "block";
+}
+
+function confirmar() {
+    let nome = document.getElementById("nome").value;
+    let telefone = document.getElementById("telefone").value;
+
+    let mensagem = "Olá, me chamo " + nome +
+                   ". Tenho interesse no serviço: " + servicoSelecionado +
+                   " (R$ " + precoSelecionado + ")." +
+                   " Meu telefone: " + telefone;
+
+    let url = "https://wa.me/5548996101650?text=" + encodeURIComponent(mensagem);
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
